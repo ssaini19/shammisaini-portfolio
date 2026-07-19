@@ -1,589 +1,428 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Shammi Saini – CTO Portfolio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shammi Saini is a senior aged care operations leader specialising in P&L performance, AN-ACC optimisation, workforce strategy and sustainable growth.">
+  <meta name="theme-color" content="#102a26">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23123d35%22/><text x=%2232%22 y=%2242%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22700%22 fill=%22%23c8e36d%22>SS</text></svg>">
+  <title>Shammi Saini | Senior Aged Care Operations Leader</title>
   <style>
-    /* Variables */
     :root {
-      --bg-dark: #0a0a0a;
-      --bg-gradient: radial-gradient(circle at top left, #3f0d3f, #0a0a0a 60%);
-      --text-primary: #ffffff;
-      --accent: #f73457;
-      --highlight: #8e44ad;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --ink: #14201e;
+      --muted: #5e6b68;
+      --paper: #f5f2ea;
+      --white: #fffdf8;
+      --forest: #123d35;
+      --forest-light: #1f5d51;
+      --lime: #c8e36d;
+      --line: rgba(20, 32, 30, .14);
+      --shadow: 0 24px 70px rgba(14, 45, 39, .12);
+      --radius: 22px;
+      --max: 1160px;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      height: 100%;
-      font-family: var(--font);
-      background: var(--bg-gradient);
-      color: var(--text-primary);
-      overflow-x: hidden;
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
     }
-
-    header {
-  width: 100%;
-  text-align: center;
-  padding: 6rem 1rem 3rem;
-  background: rgba(0, 0, 0, 0.3); /* Optional: subtle background to distinguish header */
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Optional: shadow for depth */
-}
-
-
-    header h1 {
-      font-size: 3rem;
-      color: var(--accent);
-      animation: fadeInDown 1s ease-in-out;
+    a { color: inherit; }
+    .wrap { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--forest-light);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.08; letter-spacing: -.035em; }
+    h2 { margin-bottom: 18px; font-size: clamp(2rem, 4vw, 3.5rem); }
+    .lead { max-width: 720px; color: var(--muted); font-size: 1.12rem; }
 
-    .type-container {
-      display: flex;
-      justify-content: center;
-      margin-top: 1rem;
-    }
-
-    .typewriter {
-      font-size: 1.5rem;
-      color: #ccc;
-      white-space: nowrap;
-      overflow: hidden;
-      border-right: 2px solid #fff;
-      animation: typing 3s steps(40, end) forwards;
-      width: 32ch;
-      text-align: center;
-    }
-
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      padding: 1rem;
-      background: rgba(0, 0, 0, 0.4);
+    .site-nav {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      color: white;
+      background: rgba(16, 42, 38, .94);
+      backdrop-filter: blur(16px);
+    }
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { text-decoration: none; font-size: 1.05rem; font-weight: 800; letter-spacing: -.02em; }
+    .brand span { color: var(--lime); }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { text-decoration: none; color: rgba(255,255,255,.78); font-size: .9rem; font-weight: 650; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--lime); }
+    .nav-cta {
+      padding: 10px 16px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      color: white !important;
     }
 
-    nav a {
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 105px 0 80px;
+      color: white;
+      background:
+        radial-gradient(circle at 85% 18%, rgba(200,227,109,.22), transparent 25%),
+        linear-gradient(135deg, #102a26, #123d35 62%, #1b5146);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -100px;
+      bottom: -210px;
+      width: 530px;
+      height: 530px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 70px rgba(255,255,255,.025), 0 0 0 140px rgba(255,255,255,.02);
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.4fr .6fr; gap: 72px; align-items: end; }
+    .hero .eyebrow { color: var(--lime); }
+    h1 { max-width: 830px; margin-bottom: 26px; font-size: clamp(3rem, 7.2vw, 6.8rem); }
+    .hero-copy { max-width: 750px; color: rgba(255,255,255,.74); font-size: clamp(1.05rem, 2vw, 1.3rem); }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 34px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 999px;
+      color: white;
       text-decoration: none;
-      color: var(--text-primary);
-      font-weight: 500;
-      transition: color 0.3s;
+      font-weight: 750;
     }
+    .button.primary { border-color: var(--lime); color: var(--forest); background: var(--lime); }
+    .hero-note { padding: 24px; border: 1px solid rgba(255,255,255,.16); border-radius: var(--radius); background: rgba(255,255,255,.06); }
+    .hero-note strong { display: block; margin-bottom: 8px; color: var(--lime); font-size: 2.2rem; line-height: 1; }
+    .hero-note p { margin: 0; color: rgba(255,255,255,.7); }
 
-    nav a:hover {
-      color: var(--accent);
+    .scorecard { position: relative; z-index: 2; margin-top: -34px; }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
     }
+    .metric { min-height: 170px; padding: 31px 28px; border-right: 1px solid var(--line); }
+    .metric:last-child { border-right: 0; }
+    .metric strong { display: block; color: var(--forest); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -.06em; }
+    .metric span { display: block; margin-top: 13px; color: var(--muted); font-size: .92rem; line-height: 1.4; }
 
-    section {
-      max-width: 900px;
-      margin: 4rem auto;
-      padding: 2rem;
-      background: rgba(255, 255, 255, 0.02);
-      border-radius: 1rem;
-      box-shadow: 0 0 50px rgba(255, 0, 128, 0.08);
-      backdrop-filter: blur(10px);
-      animation: fadeIn 1.2s ease-in-out;
+    section { padding: 100px 0; }
+    .section-head { display: grid; grid-template-columns: .7fr 1.3fr; gap: 60px; margin-bottom: 48px; align-items: start; }
+    .section-head .lead { margin-top: 8px; }
+
+    .focus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .focus-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
     }
+    .focus-card:nth-child(1) { color: white; background: var(--forest); }
+    .focus-card:nth-child(1) p { color: rgba(255,255,255,.72); }
+    .number { margin-bottom: 50px; color: var(--forest-light); font-size: .78rem; font-weight: 850; letter-spacing: .12em; }
+    .focus-card:nth-child(1) .number { color: var(--lime); }
+    .focus-card h3 { margin-bottom: 12px; font-size: 1.55rem; }
+    .focus-card p { margin: 0; color: var(--muted); }
 
-    section h2 {
-      color: var(--highlight);
-      font-size: 2rem;
-      margin-bottom: 1rem;
+    .impact { background: #e8ede7; }
+    .impact-list { display: grid; gap: 12px; }
+    .impact-row {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 32px;
+      padding: 28px 30px;
+      border: 1px solid rgba(18,61,53,.12);
+      border-radius: 18px;
+      background: rgba(255,255,255,.58);
     }
+    .impact-value { color: var(--forest); font-size: 1.7rem; font-weight: 850; letter-spacing: -.04em; }
+    .impact-row h3 { margin-bottom: 7px; font-size: 1.18rem; letter-spacing: -.02em; }
+    .impact-row p { margin: 0; color: var(--muted); }
 
-    ul {
-      padding-left: 1.2rem;
+    .career-grid { display: grid; grid-template-columns: 320px 1fr; gap: 65px; }
+    .career-intro { position: sticky; top: 115px; align-self: start; }
+    .career-intro p { color: var(--muted); }
+    .timeline { border-top: 1px solid var(--line); }
+    .role { display: grid; grid-template-columns: 155px 1fr; gap: 25px; padding: 31px 0; border-bottom: 1px solid var(--line); }
+    .role-date { color: var(--forest-light); font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+    .role h3 { margin-bottom: 7px; font-size: 1.35rem; }
+    .role .company { margin-bottom: 12px; color: var(--forest-light); font-weight: 750; }
+    .role p:last-child { margin-bottom: 0; color: var(--muted); }
+
+    .leadership {
+      color: white;
+      background: var(--forest);
     }
+    .leadership .eyebrow { color: var(--lime); }
+    .leadership .lead { color: rgba(255,255,255,.7); }
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
+    .principle { padding: 30px; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); background: rgba(255,255,255,.045); }
+    .principle h3 { color: var(--lime); font-size: 1.25rem; }
+    .principle p { margin: 0; color: rgba(255,255,255,.69); }
 
-    .btn {
-      background: var(--accent);
-      padding: 0.8rem 1.4rem;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      text-decoration: none;
-      display: inline-block;
-      margin-top: 1.5rem;
-      box-shadow: 0 0 15px #ff2d5566;
+    .education-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 38px; }
+    .qualification { padding: 24px 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .qualification strong { display: block; margin-bottom: 5px; color: var(--forest); }
+    .qualification span { color: var(--muted); font-size: .92rem; }
+
+    .contact {
+      padding: 85px 0;
+      color: white;
+      background: #0d211e;
     }
+    .contact-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+    .contact h2 { max-width: 720px; margin-bottom: 10px; }
+    .contact p { color: rgba(255,255,255,.66); }
+    .contact-links { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .contact-links a { color: var(--lime); text-decoration: none; font-weight: 750; }
+    footer { padding: 24px 0; color: rgba(255,255,255,.45); background: #0d211e; font-size: .82rem; border-top: 1px solid rgba(255,255,255,.1); }
 
-    footer {
-      text-align: center;
-      padding: 3rem 1rem;
-      color: #888;
-      font-size: 0.9rem;
+    @media (max-width: 900px) {
+      .hero-grid, .section-head, .career-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-note { max-width: 420px; }
+      .score-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric:nth-child(2) { border-right: 0; }
+      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .career-intro { position: static; }
+      .principles { grid-template-columns: 1fr; }
+      .contact-links { align-items: flex-start; }
     }
-    section ul {
-  line-height: 1.8;
-  padding-left: 1.5rem;
-  list-style-type: disc;
-}
-
-    .timeline {
-  position: relative;
-  margin: 2rem 0;
-  padding-left: 2rem;
-  border-left: 2px solid rgba(255,255,255,0.3);
-}
-
-.timeline-item {
-  margin: 2rem 0;
-  opacity: 0;
-  transform: translateY(30px);
-  animation: slideIn 0.8s ease forwards;
-}
-
-.timeline-item:nth-child(even) .timeline-content {
-  background: rgba(255, 45, 85, 0.05);
-}
-
-.timeline-date {
-  font-size: 0.9rem;
-  color: #aaa;
-  margin-bottom: 0.3rem;
-}
-
-.timeline-content {
-  background: rgba(255, 255, 255, 0.02);
-  padding: 1rem;
-  border-radius: 0.5rem;
-  box-shadow: 0 0 10px rgba(255,255,255,0.05);
-}
-
-.timeline h3 {
-  color: var(--accent);
-  margin: 0 0 0.3rem;
-}
-
-.skills-section {
-  position: relative;
-  overflow: hidden;
-  padding: 3rem 2rem;
-  border-radius: 1rem;
-  margin-bottom: 4rem;
-  z-index: 1;
-  background: rgba(255, 255, 255, 0.02);
-  box-shadow: 0 0 30px rgba(255, 45, 85, 0.05);
-  backdrop-filter: blur(8px);
-}
-
-.skills-section ul {
-  list-style-type: disc;
-  padding-left: 1.5rem;
-  line-height: 1.8;
-  z-index: 2;
-  position: relative;
-}
-
-.skills-background {
-  position: absolute;
-  top: -20%;
-  left: -20%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at 30% 30%, rgba(255,45,85,0.2), transparent 40%),
-              radial-gradient(circle at 70% 70%, rgba(138,43,226,0.15), transparent 50%);
-  animation: animateGlow 12s linear infinite;
-  z-index: 0;
-  filter: blur(80px);
-  opacity: 0.3;
-}
-
-.projects-section {
-  position: relative;
-  overflow: hidden;
-  padding: 3rem 2rem;
-  border-radius: 1rem;
-  margin-bottom: 4rem;
-  z-index: 1;
-  background: rgba(255, 255, 255, 0.02);
-  box-shadow: 0 0 30px rgba(255, 45, 85, 0.05);
-  backdrop-filter: blur(8px);
-}
-
-.projects-section h2 {
-  color: var(--highlight);
-  font-size: 2rem;
-  margin-bottom: 1rem;
-}
-
-.projects-section ul {
-  list-style-type: disc;
-  padding-left: 1.5rem;
-  line-height: 1.8;
-  z-index: 2;
-  position: relative;
-}
-
-.projects-background {
-  position: absolute;
-  top: -20%;
-  left: -20%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at 30% 30%, rgba(255,45,85,0.2), transparent 40%),
-              radial-gradient(circle at 70% 70%, rgba(138,43,226,0.15), transparent 50%);
-  animation: animateGlow 16s linear infinite;
-  z-index: 0;
-  filter: blur(80px);
-  opacity: 0.3;
-}
-.projects-section ul li {
-  margin-bottom: 1.5rem;
-}
-
-
-
-@keyframes animateGlow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-
-
-
-@keyframes slideIn {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-
-
-
-
-    /* Animations */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
+    @media (max-width: 640px) {
+      .wrap { width: min(calc(100% - 28px), var(--max)); }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding: 75px 0 65px; }
+      .hero-grid { gap: 38px; }
+      h1 { font-size: clamp(2.8rem, 15vw, 4.4rem); }
+      section { padding: 72px 0; }
+      .score-grid, .focus-grid, .education-grid { grid-template-columns: 1fr; }
+      .metric, .metric:nth-child(2) { border-right: 0; border-bottom: 1px solid var(--line); }
+      .metric:last-child { border-bottom: 0; }
+      .impact-row, .role { grid-template-columns: 1fr; gap: 9px; }
+      .impact-row { padding: 24px; }
     }
-
-    @keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes typing {
-      from { width: 0 }
-      to { width: 32ch }
-    }
-
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 2.2rem;
-      }
-      .typewriter {
-        font-size: 1.1rem;
-        width: 28ch;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <h1>{ } Shammi Saini</h1>
-    <div class="type-container">
-      <h2 class="typewriter">Clinical Leadership Meets Innovation </h2>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">SHAMMI <span>SAINI</span></a>
+      <div class="nav-links">
+        <a href="#expertise">Expertise</a>
+        <a href="#impact">Impact</a>
+        <a href="#experience">Experience</a>
+        <a href="#leadership">Leadership</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </div>
     </div>
-  </header>
-
-  <nav>
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
   </nav>
 
-  <section id="about">
-  <h2>About Me</h2>
-  <blockquote style="font-style: italic; color: #ccc; margin-bottom: 1.5rem; font-size: 1.1rem;">
-    “In modern aged care, clinical leadership must extend beyond policy and compliance — it must inspire trust, guide innovation, and shape care cultures that are safe, evidence-based, and person-centred. With deep roots in nursing and a true passion for innovation, I bring a unique blend of frontline credibility and strategic foresight to every challenge.”
-  </blockquote>
-  <br>
+  <main id="top">
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Senior Aged Care Operations Leader</p>
+          <h1>Better operations. Stronger teams. Sustainable care.</h1>
+          <p class="hero-copy">I lead complex aged care operations where financial discipline, AN-ACC performance, workforce capability and quality outcomes must work as one.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#impact">View operational impact</a>
+            <a class="button" href="#experience">Explore experience</a>
+          </div>
+        </div>
+        <aside class="hero-note" aria-label="Leadership scope">
+          <strong>14+ years</strong>
+          <p>Leading aged care operations, clinical governance and compliance across South Australia, Queensland and New South Wales.</p>
+        </aside>
+      </div>
+    </header>
 
-  <p>I am an experienced clinical leader and health systems strategist with over 14 years of progressive leadership across Australia's aged care and disability sectors. In my current national role as Clinical Innovation & Outcomes Manager at Infin8 Care, I lead clinical strategy and innovation across 17 residential aged care homes, overseeing the integration of governance, compliance, and digital care transformation.</p>
-  <br>
-
-  <p>My qualifications span Nursing, Clinical Governance, Infection Control, Migration Law, and Computer Science, and I’m currently completing a Master’s leading to Phd. in Artificial Intelligence — a journey that reflects my commitment to ethical, data-informed care leadership. I’ve designed and implemented clinical frameworks, led multi-site accreditation recovery, and rolled out national SaaS solutions, AN-ACC optimisation, improved workflows for quality indicator reporting and Star rating improvements.</p>
-  <br>
-
-  <p>As a former CEO of a consulting firm, I’ve helped providers navigate regulatory reform, operational risk, and leadership development. My focus is always on creating systems that elevate the resident experience, reduce clinical risk, and empower staff to deliver the best care possible.</p>
-  <br>
-
-  <p>Whether steering innovation or stabilising frontline performance, I bring a governance-first, human-centred approach to executive clinical leadership — one that’s grounded in compassion, strengthened by data, and shaped by lived experience.</p>
-</section>
-
-
-
-
-  <section id="experience">
-  <h2>Experience</h2>
-  <div class="timeline">
-
-    <div class="timeline-item">
-      <div class="timeline-date">July 2023 – Current</div>
-      <div class="timeline-content">
-        <h3>National Clinical Innovation & Outcomes Manager</h3>
-        <p>Infinite Care, Australia – Approx 1950 Residential Beds Operation</p>
+    <div class="scorecard wrap" aria-label="Career highlights">
+      <div class="score-grid">
+        <div class="metric"><strong>$2-3M</strong><span>annual agency cost reduction through a shared casual workforce pool</span></div>
+        <div class="metric"><strong>$2M+</strong><span>purchasing savings through standardised procurement and consumables</span></div>
+        <div class="metric"><strong>$1.5M+</strong><span>annual funding uplift delivered through ACFI income optimisation</span></div>
+        <div class="metric"><strong>17</strong><span>residential aged care homes supported at national operational level</span></div>
       </div>
     </div>
 
-    <div class="timeline-item">
-      <div class="timeline-date">Aug 2020 – July 2023</div>
-      <div class="timeline-content">
-        <h3>State Clinical Governance Manager & Acting State Manager</h3>
-        <p>Infinite Care – Approx 545 Residential Beds Operation</p>
-        <h3>Facility Manager/Service Manager</h3>
-        <p>Infinite Care – 150 Residential Beds Operation</p>
+    <section id="expertise">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Executive focus</p>
+            <h2>Operations built for performance.</h2>
+          </div>
+          <p class="lead">My approach connects the operating model to the care model: disciplined P&L management, accurate funding, stable teams and governance that protects both residents and organisational value.</p>
+        </div>
+        <div class="focus-grid">
+          <article class="focus-card">
+            <div class="number">01 / OPERATIONS</div>
+            <h3>P&L and operational performance</h3>
+            <p>Full accountability for budgets, forecasting, occupancy, labour, procurement and expenditure, with monthly variance reviews and clear corrective actions.</p>
+          </article>
+          <article class="focus-card">
+            <div class="number">02 / FUNDING</div>
+            <h3>AN-ACC revenue optimisation</h3>
+            <p>Aligning resident acuity, care minutes, documentation quality and assessment timing to improve funding capture while maintaining compliance and clinical integrity.</p>
+          </article>
+          <article class="focus-card">
+            <div class="number">03 / WORKFORCE</div>
+            <h3>Team building and capability</h3>
+            <p>Building sustainable staffing structures through roster redesign, internal talent pipelines, succession planning and practical coaching for facility and clinical managers.</p>
+          </article>
+          <article class="focus-card">
+            <div class="number">04 / GROWTH</div>
+            <h3>Occupancy and revenue growth</h3>
+            <p>Strengthening referral pathways, respite conversion, resident experience and additional services to support occupancy targets and long-term financial sustainability.</p>
+          </article>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="timeline-item">
-      <div class="timeline-date">May 2019 – Aug 2020</div>
-      <div class="timeline-content">
-        <h3>Clinical Care Manager</h3>
-        <p>Christies Beach – 90 Beds Aged Care Home</p>
+    <section class="impact" id="impact">
+      <div class="wrap">
+        <p class="eyebrow">Selected impact</p>
+        <h2>Commercial outcomes with care at the centre.</h2>
+        <div class="impact-list">
+          <article class="impact-row">
+            <div class="impact-value">$2-3M p.a.</div>
+            <div><h3>Workforce optimisation</h3><p>Established a casual staff pool across facilities, reducing dependence on external agencies while improving workforce continuity.</p></div>
+          </article>
+          <article class="impact-row">
+            <div class="impact-value">$1.5M+ p.a.</div>
+            <div><h3>Occupancy growth and revenue protection</h3><p>Built hospital and GP referral pathways and converted respite admissions into permanent placements across homes with occupancy challenges.</p></div>
+          </article>
+          <article class="impact-row">
+            <div class="impact-value">$1M+ p.a.</div>
+            <div><h3>Additional services revenue</h3><p>Designed and implemented a multi-site additional services program that created a sustainable new income stream and enhanced resident lifestyle services.</p></div>
+          </article>
+          <article class="impact-row">
+            <div class="impact-value">$800K+ p.a.</div>
+            <div><h3>Contract and procurement efficiency</h3><p>Centralised pharmacy and allied health arrangements to reduce duplication, strengthen consistency and lower operating costs.</p></div>
+          </article>
+          <article class="impact-row">
+            <div class="impact-value">$500K+ p.a.</div>
+            <div><h3>In-house technology and cost avoidance</h3><p>Built compliance dashboards, star-rating tools and rostering models that replaced costly vendor solutions and retained intellectual property internally.</p></div>
+          </article>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="timeline-item">
-      <div class="timeline-date">March 2022 – July 2023</div>
-      <div class="timeline-content">
-        <h3>Chief Executive Officer</h3>
-        <p>The Compliance PRO (Aged Care Consultants)</p>
+    <section id="experience">
+      <div class="wrap career-grid">
+        <div class="career-intro">
+          <p class="eyebrow">Experience</p>
+          <h2>From frontline care to enterprise operations.</h2>
+          <p>A career grounded in clinical practice and developed through facility, state and national operational leadership.</p>
+        </div>
+        <div class="timeline">
+          <article class="role">
+            <div class="role-date">Feb-Jun 2026</div>
+            <div><h3>General Manager - Operations</h3><p class="company">Bolton Clarke, Carinya Residential Care</p><p>Held full facility P&L accountability, leading budgets, forecasting, labour and agency controls, AN-ACC alignment, occupancy strategy and financial governance.</p></div>
+          </article>
+          <article class="role">
+            <div class="role-date">2023-2025</div>
+            <div><h3>National Manager - Clinical Innovation & Operational Outcomes</h3><p class="company">Infinite Care</p><p>Led clinical innovation and operational outcomes across 17 homes, with oversight spanning financial performance, sustainable staffing, AN-ACC optimisation, compliance recovery and board-level reporting.</p></div>
+          </article>
+          <article class="role">
+            <div class="role-date">2021-2023</div>
+            <div><h3>State Manager - Operations & Governance</h3><p class="company">Infinite Care</p><p>Oversaw five care homes and 545 beds, coaching managers, stabilising underperforming services, improving workforce models and embedding consistent operational controls.</p></div>
+          </article>
+          <article class="role">
+            <div class="role-date">2020-2021</div>
+            <div><h3>Facility Manager - Operations</h3><p class="company">Infinite Care</p><p>Led a 120-bed home with full P&L, AN-ACC, occupancy, workforce and compliance accountability; roster redesign reduced annual agency spend by more than $300,000.</p></div>
+          </article>
+          <article class="role">
+            <div class="role-date">2018-2020</div>
+            <div><h3>Clinical Care Manager</h3><p class="company">Churches of Christ & Infinite Care</p><p>Opened and operated a new 144-bed home, built high-performing teams, improved occupancy and reduced agency reliance while strengthening clinical performance.</p></div>
+          </article>
+          <article class="role">
+            <div class="role-date">2016-2018</div>
+            <div><h3>ACFI Manager</h3><p class="company">Queen Victoria Care</p><p>Led funding maximisation, documentation accuracy, audits and staff coaching, delivering more than $1.5 million in annual revenue uplift.</p></div>
+          </article>
+          <article class="role">
+            <div class="role-date">2011-2016</div>
+            <div><h3>Nursing & Clinical Leadership</h3><p class="company">Aged Care, Disability and Acute Health Services</p><p>Built the clinical foundation for later operational leadership through nursing, team coordination, risk management and person-centred care.</p></div>
+          </article>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="timeline-item">
-      <div class="timeline-date">March 2018 – May 2019</div>
-      <div class="timeline-content">
-        <h3>Clinical Care Manager</h3>
-        <p>Churches of Christ – 145 Beds Operation</p>
+    <section class="leadership" id="leadership">
+      <div class="wrap">
+        <p class="eyebrow">Leadership philosophy</p>
+        <h2>Build capability, not dependency.</h2>
+        <p class="lead">Sustainable operational improvement comes from giving leaders the confidence, systems and accountability to make good decisions every day.</p>
+        <div class="principles">
+          <article class="principle"><h3>Coach the leaders</h3><p>Develop facility and clinical managers through clear expectations, direct coaching, structured action plans and real ownership of results.</p></article>
+          <article class="principle"><h3>Grow from within</h3><p>Create succession pathways that move capable clinical leaders into management roles, improving retention and reducing recruitment costs.</p></article>
+          <article class="principle"><h3>Make performance visible</h3><p>Use practical dashboards, recurring P&L reviews and transparent measures so teams can act early on workforce, funding and quality trends.</p></article>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="timeline-item">
-      <div class="timeline-date">Aug 2016 – March 2018</div>
-      <div class="timeline-content">
-        <h3>ACFI Manager</h3>
-        <p>Queen Victoria Care – 140 Residential Beds & 45 Independent Living Units</p>
+    <section id="education">
+      <div class="wrap">
+        <p class="eyebrow">Qualifications</p>
+        <h2>Clinical credibility. Commercial thinking. Technical fluency.</h2>
+        <div class="education-grid">
+          <div class="qualification"><strong>Pursuing Master of Artificial Intelligence, leading to a Doctorate</strong><span>Healthcare and commercial focus</span></div>
+          <div class="qualification"><strong>Postgraduate Certificate in Infection Prevention & Control</strong><span>Australian College for Infection Prevention and Control</span></div>
+          <div class="qualification"><strong>Postgraduate Diploma in Business Management</strong><span>Business Institute of Chandigarh</span></div>
+          <div class="qualification"><strong>Bachelor of Nursing</strong><span>University of South Australia</span></div>
+          <div class="qualification"><strong>Diploma of Nursing</strong><span>Equals International, Adelaide</span></div>
+          <div class="qualification"><strong>Bachelor of Computer Science</strong><span>Technical Education Board, India</span></div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="timeline-item">
-      <div class="timeline-date">2012 – 2016</div>
-      <div class="timeline-content">
-        <h3>Director</h3>
-        <p>Locked in Syndrome Foundation – NFP Charity Organisation</p>
-        <p>Showcased on Channel 7 for our work in the NFP sector</p>
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Connect</p>
+          <h2>Let’s strengthen operational performance together.</h2>
+          <p>Based in Adelaide, South Australia.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:shammisaini19@icloud.com">shammisaini19@icloud.com</a>
+          <a href="tel:+61422496770">+61 422 496 770</a>
+        </div>
       </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-date">June 2014 – Aug 2016</div>
-      <div class="timeline-content">
-        <h3>Registered Nurse In-Charge</h3>
-        <p>Allity Care – Hill Side, Aged Care & Community/Independent Living Units</p>
-        <p>Infinite Care, Klemzig – Aged Care</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-date">June 2013 – June 2016</div>
-      <div class="timeline-content">
-        <h3>Practice Nurse (Casual)</h3>
-        <p>Central Adelaide Health Network – Cardiac and Neuro Wards</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-date">June 2013 – June 2015</div>
-      <div class="timeline-content">
-        <h3>Respiratory Nurse / Nurse In-Charge</h3>
-        <p>Department of Community and Social Inclusion (DCSI) & Disability SA – Community Housing</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-date">2011 – 2014</div>
-      <div class="timeline-content">
-        <h3>Enrolled Nurse / Personal Care Worker</h3>
-        <p>Greek Orthodox Community Aged Care – Adelaide</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-date">2000 – 2007</div>
-      <div class="timeline-content">
-        <h3>Chief Engineer – Electronic Communication & Optical Fiber Designing</h3>
-        <p>Bharti Telenet – Chandigarh, India</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-
-
-
- <section id="education">
-  <h2>Education History</h2>
-  <ul style="line-height: 1.8; padding-left: 1.5rem; list-style-type: disc;">
-    <li><strong>Pursuing Master of Artificial Intelligence</strong> – La Trobe University (leading to PhD)</li>
-    <li><strong>Artificial Intelligence Fundamentals & CS50 Programming</strong> – Harvard University (Online)</li>
-    <li><strong>Postgraduate Diploma in Australian Migration Law</strong> – Australian Catholic University (Completed)</li>
-    <li><strong>Postgraduate Certificate in Infection Prevention and Control</strong> – Australian College for IPC (Completed)</li>
-    <li><strong>Bachelor of Nursing</strong> – University of South Australia (Completed)</li>
-    <li><strong>Diploma of Nursing</strong> – Equals International, Adelaide (Completed)</li>
-    <li><strong>Diploma in Multimedia</strong> – International Design School, Melbourne (Completed)</li>
-    <li><strong>Bachelor of Computer Engineering</strong> – Board of Technical Education, India (Completed)</li>
-  </ul>
-</section>
-
-<section id="skills" class="skills-section">
-  <div class="skills-background"></div>
-
-  <h2>Summary of My Professional Journey</h2>
-  <p>Over the past 14 years, I have worked at the convergence of clinical leadership, health policy, digital transformation, and executive operations within Australia's aged care sector. My journey spans front-line nursing to national executive roles, equipping me with a rare blend of clinical credibility and technological foresight.</p><br>
-
-  <p>In my current national leadership role, I oversee clinical innovation across 17 aged care homes, leading the rollout of enterprise-grade clinical systems, AI-driven AN-ACC funding optimisation, and automation of compliance reporting. My projects consistently improve care quality, enhance funding accuracy, and reduce regulatory risk.</p><br>
-
-  <ul>
-    <li><strong>Financial Management:</strong> I bring extensive experience in financial oversight, budgeting, and resource allocation, with a proven track record in leveraging digital systems to maximise care funding and operational efficiency.</li>
-
-    <li><strong>Policy Development and Compliance:</strong> I have led the creation and implementation of clinical governance frameworks that meet ACQSC, NDIS, and legislative compliance standards, ensuring sustainable and risk-managed care delivery.</li>
-
-    <li><strong>Staff Development and Leadership:</strong> Throughout my career, I’ve built and led high-performing, multidisciplinary teams. I’ve introduced structured professional development pathways, succession planning strategies, and digital literacy programs aligned to future care models.</li>
-
-    <li><strong>Technology-Led Clinical Improvement:</strong> I’ve implemented clinical dashboards, digital handover tools, and AI models to optimise resource use, improve documentation, and enhance decision-making at the point of care.</li>
-
-    <li><strong>AI & Automation in Aged Care:</strong> Led the development of automated compliance and funding reporting systems that improve accuracy, reduce workload, and align with changing regulatory demands.</li>
-
-    <li><strong>Executive-Level Change Leadership:</strong> Experience managing large-scale system implementations and transformation projects at national scale, including staff onboarding, change management, and audit preparedness.</li>
-
-    <li><strong>Risk & Incident Governance:</strong> Oversight of SIRS, clinical incidents, and regulatory reporting with a preventative, data-informed governance approach.</li>
-
-    <li><strong>Consumer Engagement Innovation:</strong> Designed tech-driven feedback loops and digital onboarding tools to improve respite conversion and consumer satisfaction insights.</li>
-  </ul>
-
-  <br><p>As a former CEO and strategic advisor, I’ve overseen governance infrastructure, led service recovery efforts, and championed digital health reform across private and not-for-profit aged care providers. Currently pursuing a Master’s in Artificial Intelligence (leading to PhD), I bring a forward-thinking, ethical, and resident-centred approach to aged care technology innovation.</p>
-</section>
-
-
-
-
-  <section id="Technical_skills" class="skills-section">
-  <div class="projects-background"></div>
-
-  <h2>Technical & Clinical Skills</h2>
-  <p>Drawing on over 14 years of clinical and executive leadership across aged care, I bring a distinctive combination of healthcare expertise and technology leadership. My strengths lie in aligning clinical compliance, data intelligence, and digital solutions to deliver scalable, sustainable, and human-centred care models.</p>
-
-  <br><ul>
-    <!-- Clinical Expertise -->
-    <li><strong>Clinical Governance & Quality Systems:</strong> Advanced expertise in developing and implementing clinical governance frameworks, including creation of clinical policies, procedures, and risk protocols tailored to aged care quality standards and NDIS obligations.</li>
-
-    <li><strong>SIRS & Incident Management:</strong> Designed and led Serious Incident Response Scheme (SIRS) reporting processes, including national oversight of SIRS submissions for 17 residential aged care homes. Ensured timely classification, reporting, root cause analysis, and trend identification aligned with ACQSC expectations.</li>
-
-    <li><strong>NDIS Incident & Mandatory Reporting:</strong> Managed end-to-end incident response and mandatory reporting for NDIS participants within dual-service facilities, with focus on safeguarding obligations, documentation integrity, and commissioner communication.</li>
-
-    <li><strong>Star Ratings & GPMS:</strong> Oversaw submissions to the Government Provider Management System (GPMS), ensuring accurate data entry and evidence support for resident experience, compliance, and staffing indicators contributing to national Star Ratings performance.</li>
-
-    <li><strong>Complaint & Non-Compliance Management:</strong> Led the development of a national complaint management framework across multiple sites, including triaging, resolution workflows, and commissioner responses. Personally responded to ACQSC complaints and non-met accreditation outcomes with formal submissions, evidence packs, and continuous improvement plans.</li>
-
-    <li><strong>Clinical Systems Implementation:</strong> National rollout and optimisation of Clinical Manager, Autumn Care, BestMED, BestTRACK, and My Health Record platforms — improving safety, workflow, and care outcomes.</li>
-
-    <li><strong>Healthcare Operations & Risk Management:</strong> Led critical programs in medication safety, infection control, incident reporting, and digital handover systems, with deep understanding of quality indicators, audit trends, and AN-ACC funding structures.</li>
-
-    <!-- Technology & Data Skills -->
-    <li><strong>Artificial Intelligence & Analytics:</strong> Designed and implemented AI-driven systems for AN-ACC uplift identification, predictive analytics, and monthly compliance reporting automation.</li>
-
-    <li><strong>Business Intelligence (BI):</strong> Developed interactive clinical KPI dashboards using Power BI, enabling real-time trend analysis and executive-level decision support.</li>
-
-    <li><strong>Programming & Automation:</strong> Skilled in Python, JavaScript, PHP, and MySQL — used in building clinical survey apps, reporting dashboards, digital intake systems, and provider compliance tools.</li>
-
-    <li><strong>Clinical SaaS & Health Tech Strategy:</strong> Extensive experience in evaluating, selecting, and leading the integration of cloud-based clinical systems with a consumer-first, outcome-focused approach.</li>
-
-    <!-- Executive & Leadership Skills -->
-    <li><strong>Leadership in Crisis & Change:</strong> Led state and national operations during the COVID-19 pandemic, implementing telehealth, PPE logistics, workforce contingencies, and remote monitoring systems.</li>
-
-    <li><strong>Strategic Management & Business Development:</strong> CEO experience and executive leadership across aged care and consulting organisations — driving growth, partnerships, and national innovation agendas.</li>
-
-    <li><strong>Operational Excellence:</strong> Proven ability to deliver efficient, tech-enabled models of care through process redesign, automation, and digital-first service models.</li>
-
-    <li><strong>Stakeholder Engagement & Communication:</strong> Strong interpersonal and cross-functional communication skills, with demonstrated success in board presentations, staff development programs, and regulatory engagement.</li>
-
-    <li><strong>Ethics & Integrity in Digital Health:</strong> Committed to responsible AI, data ethics, privacy compliance, and promoting equity in technology access for residents and staff.</li>
-  </ul>
-</section>
-
-
-
- <section id="projects" class="projects-section">
-  <div class="projects-background"></div>
-
-  <h2>Projects and Achievements</h2>
-  <p>I have led and delivered a wide range of strategic clinical and digital transformation projects that directly impacted care quality, compliance, workforce development, and organisational efficiency across Australia's aged care sector.</p><br>
-
-  <ul>
-    <li><strong>Clinical KPI Dashboard in Power BI:</strong> Designed and implemented a real-time, interactive dashboard to monitor clinical indicators across 17 aged care homes, supporting executive decision-making and trend forecasting.</li>
-
-    <li><strong>Clinical Quality Assurance Program:</strong> Developed and led a comprehensive QAP initiative focused on auditing, risk reduction, and continuous quality improvement across core clinical domains.</li>
-
-    <li><strong>Clinical Team Career Pathway Program:</strong> Introduced a structured leadership pipeline supporting succession planning, upskilling, and internal promotion of RNs and care managers into senior roles.</li>
-
-    <li><strong>Clinical Handover Automation:</strong> Developed custom clinical applications to digitise and automate shift-to-shift handovers, improving communication, reducing missed care, and enhancing documentation standards.</li>
-
-    <li><strong>Annual Provider Reporting Automation:</strong> Created a framework and application suite to automate annual compliance reporting for aged care providers, significantly reducing administrative burden and risk of error.</li>
-
-    <li><strong>Respite Admission Survey Program:</strong> Designed a digital follow-up program targeting respite clients, with the objective of improving feedback collection and increasing conversion to permanent admission.</li>
-
-    <li><strong>Clinical Systems Rollout:</strong> Successfully led the national rollout of electronic systems like Clinical Manager, Autumn Care, and others, enhancing operational consistency and consumer outcomes.</li>
-
-    <li><strong>Medication Management Systems:</strong> Implemented digital medication platforms across multiple facilities, improving safety, audit readiness, and alignment with best-practice guidelines.</li>
-
-    <li><strong>New Aged Care Standards Implementation:</strong> Spearheaded the organisation-wide adoption of the updated Aged Care Quality Standards across 17 sites, ensuring compliance, education, and audit preparedness.</li>
-
-    <li><strong>Clinical Policy Framework Development:</strong> Authored and implemented standardised policy templates and governance frameworks across aged care operations, improving regulatory alignment and workforce clarity.</li>
-
-    <li><strong>Leadership in Crisis Management:</strong> Directed national operations and governance during the COVID-19 pandemic, including infection control, workforce contingency, family communication, and external audits.</li>
-
-    <li><strong>PPE Acquisition and Negotiation:</strong> Successfully secured government-issued PPE through strategic advocacy and supply chain negotiation during national shortages.</li>
-
-    <li><strong>Grant Acquisition:</strong> Secured significant funding grants for technology upgrades, training programs, and innovative aged care projects that enhanced both infrastructure and resident wellbeing.</li>
-
-    <li><strong>AI Development Initiatives:</strong> Collaborated with data teams to develop AI tools that identify AN-ACC uplift opportunities and automate monthly care summaries, driving clinical performance and financial improvement.</li>
-
-    <li><strong>Introduction of Person-Centred Care Framework:</strong> Led the design and implementation of a person-centred care model across multiple aged care sites, aligning workforce practices, care planning, and resident engagement with contemporary quality-of-life principles and regulatory expectations.</li>
-
-<li><strong>Vision for Healthcare Leadership:</strong> Committed to leading aged care transformation by blending clinical knowledge with cutting-edge technology, governance excellence, and compassionate leadership.</li>
-
-  </ul>
-</section>
-
-
-  <section id="contact">
-  <h2>Contact</h2>
-  <p>Email: <a href="mailto:shammisaini19@icloud.com" style="color:var(--accent)">shammisaini19@icloud.com</a></p>
-  <p>Phone: +61 422 496 770</p>
-  <p>Location: Adelaide, South Australia</p>
-
-  
-</section>
-
+    </section>
+  </main>
 
   <footer>
-    &copy; 2025 Shammi Saini –  Portfolio | Artificial Intelligence inspired
+    <div class="wrap">&copy; 2026 Shammi Saini. Aged care operations, financial performance and sustainable leadership.</div>
   </footer>
-
 </body>
 </html>
