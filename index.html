@@ -1,428 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Shammi Saini is a senior aged care operations leader specialising in P&L performance, AN-ACC optimisation, workforce strategy and sustainable growth.">
-  <meta name="theme-color" content="#102a26">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23123d35%22/><text x=%2232%22 y=%2242%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22700%22 fill=%22%23c8e36d%22>SS</text></svg>">
-  <title>Shammi Saini | Senior Aged Care Operations Leader</title>
-  <style>
-    :root {
-      --ink: #14201e;
-      --muted: #5e6b68;
-      --paper: #f5f2ea;
-      --white: #fffdf8;
-      --forest: #123d35;
-      --forest-light: #1f5d51;
-      --lime: #c8e36d;
-      --line: rgba(20, 32, 30, .14);
-      --shadow: 0 24px 70px rgba(14, 45, 39, .12);
-      --radius: 22px;
-      --max: 1160px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-    a { color: inherit; }
-    .wrap { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
-    .eyebrow {
-      margin: 0 0 14px;
-      color: var(--forest-light);
-      font-size: .76rem;
-      font-weight: 800;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-    h1, h2, h3, p { margin-top: 0; }
-    h1, h2, h3 { line-height: 1.08; letter-spacing: -.035em; }
-    h2 { margin-bottom: 18px; font-size: clamp(2rem, 4vw, 3.5rem); }
-    .lead { max-width: 720px; color: var(--muted); font-size: 1.12rem; }
-
-    .site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      border-bottom: 1px solid rgba(255,255,255,.12);
-      color: white;
-      background: rgba(16, 42, 38, .94);
-      backdrop-filter: blur(16px);
-    }
-    .nav-inner {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand { text-decoration: none; font-size: 1.05rem; font-weight: 800; letter-spacing: -.02em; }
-    .brand span { color: var(--lime); }
-    .nav-links { display: flex; align-items: center; gap: 25px; }
-    .nav-links a { text-decoration: none; color: rgba(255,255,255,.78); font-size: .9rem; font-weight: 650; }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--lime); }
-    .nav-cta {
-      padding: 10px 16px;
-      border: 1px solid rgba(255,255,255,.28);
-      border-radius: 999px;
-      color: white !important;
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 105px 0 80px;
-      color: white;
-      background:
-        radial-gradient(circle at 85% 18%, rgba(200,227,109,.22), transparent 25%),
-        linear-gradient(135deg, #102a26, #123d35 62%, #1b5146);
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -100px;
-      bottom: -210px;
-      width: 530px;
-      height: 530px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 50%;
-      box-shadow: 0 0 0 70px rgba(255,255,255,.025), 0 0 0 140px rgba(255,255,255,.02);
-    }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.4fr .6fr; gap: 72px; align-items: end; }
-    .hero .eyebrow { color: var(--lime); }
-    h1 { max-width: 830px; margin-bottom: 26px; font-size: clamp(3rem, 7.2vw, 6.8rem); }
-    .hero-copy { max-width: 750px; color: rgba(255,255,255,.74); font-size: clamp(1.05rem, 2vw, 1.3rem); }
-    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 34px; }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 20px;
-      border: 1px solid rgba(255,255,255,.3);
-      border-radius: 999px;
-      color: white;
-      text-decoration: none;
-      font-weight: 750;
-    }
-    .button.primary { border-color: var(--lime); color: var(--forest); background: var(--lime); }
-    .hero-note { padding: 24px; border: 1px solid rgba(255,255,255,.16); border-radius: var(--radius); background: rgba(255,255,255,.06); }
-    .hero-note strong { display: block; margin-bottom: 8px; color: var(--lime); font-size: 2.2rem; line-height: 1; }
-    .hero-note p { margin: 0; color: rgba(255,255,255,.7); }
-
-    .scorecard { position: relative; z-index: 2; margin-top: -34px; }
-    .score-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: var(--shadow);
-    }
-    .metric { min-height: 170px; padding: 31px 28px; border-right: 1px solid var(--line); }
-    .metric:last-child { border-right: 0; }
-    .metric strong { display: block; color: var(--forest); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -.06em; }
-    .metric span { display: block; margin-top: 13px; color: var(--muted); font-size: .92rem; line-height: 1.4; }
-
-    section { padding: 100px 0; }
-    .section-head { display: grid; grid-template-columns: .7fr 1.3fr; gap: 60px; margin-bottom: 48px; align-items: start; }
-    .section-head .lead { margin-top: 8px; }
-
-    .focus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .focus-card {
-      position: relative;
-      overflow: hidden;
-      min-height: 280px;
-      padding: 34px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--white);
-    }
-    .focus-card:nth-child(1) { color: white; background: var(--forest); }
-    .focus-card:nth-child(1) p { color: rgba(255,255,255,.72); }
-    .number { margin-bottom: 50px; color: var(--forest-light); font-size: .78rem; font-weight: 850; letter-spacing: .12em; }
-    .focus-card:nth-child(1) .number { color: var(--lime); }
-    .focus-card h3 { margin-bottom: 12px; font-size: 1.55rem; }
-    .focus-card p { margin: 0; color: var(--muted); }
-
-    .impact { background: #e8ede7; }
-    .impact-list { display: grid; gap: 12px; }
-    .impact-row {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 32px;
-      padding: 28px 30px;
-      border: 1px solid rgba(18,61,53,.12);
-      border-radius: 18px;
-      background: rgba(255,255,255,.58);
-    }
-    .impact-value { color: var(--forest); font-size: 1.7rem; font-weight: 850; letter-spacing: -.04em; }
-    .impact-row h3 { margin-bottom: 7px; font-size: 1.18rem; letter-spacing: -.02em; }
-    .impact-row p { margin: 0; color: var(--muted); }
-
-    .career-grid { display: grid; grid-template-columns: 320px 1fr; gap: 65px; }
-    .career-intro { position: sticky; top: 115px; align-self: start; }
-    .career-intro p { color: var(--muted); }
-    .timeline { border-top: 1px solid var(--line); }
-    .role { display: grid; grid-template-columns: 155px 1fr; gap: 25px; padding: 31px 0; border-bottom: 1px solid var(--line); }
-    .role-date { color: var(--forest-light); font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
-    .role h3 { margin-bottom: 7px; font-size: 1.35rem; }
-    .role .company { margin-bottom: 12px; color: var(--forest-light); font-weight: 750; }
-    .role p:last-child { margin-bottom: 0; color: var(--muted); }
-
-    .leadership {
-      color: white;
-      background: var(--forest);
-    }
-    .leadership .eyebrow { color: var(--lime); }
-    .leadership .lead { color: rgba(255,255,255,.7); }
-    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
-    .principle { padding: 30px; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); background: rgba(255,255,255,.045); }
-    .principle h3 { color: var(--lime); font-size: 1.25rem; }
-    .principle p { margin: 0; color: rgba(255,255,255,.69); }
-
-    .education-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 38px; }
-    .qualification { padding: 24px 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
-    .qualification strong { display: block; margin-bottom: 5px; color: var(--forest); }
-    .qualification span { color: var(--muted); font-size: .92rem; }
-
-    .contact {
-      padding: 85px 0;
-      color: white;
-      background: #0d211e;
-    }
-    .contact-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
-    .contact h2 { max-width: 720px; margin-bottom: 10px; }
-    .contact p { color: rgba(255,255,255,.66); }
-    .contact-links { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-    .contact-links a { color: var(--lime); text-decoration: none; font-weight: 750; }
-    footer { padding: 24px 0; color: rgba(255,255,255,.45); background: #0d211e; font-size: .82rem; border-top: 1px solid rgba(255,255,255,.1); }
-
-    @media (max-width: 900px) {
-      .hero-grid, .section-head, .career-grid, .contact-grid { grid-template-columns: 1fr; }
-      .hero-note { max-width: 420px; }
-      .score-grid { grid-template-columns: repeat(2, 1fr); }
-      .metric:nth-child(2) { border-right: 0; }
-      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-      .career-intro { position: static; }
-      .principles { grid-template-columns: 1fr; }
-      .contact-links { align-items: flex-start; }
-    }
-    @media (max-width: 640px) {
-      .wrap { width: min(calc(100% - 28px), var(--max)); }
-      .nav-links a:not(.nav-cta) { display: none; }
-      .hero { padding: 75px 0 65px; }
-      .hero-grid { gap: 38px; }
-      h1 { font-size: clamp(2.8rem, 15vw, 4.4rem); }
-      section { padding: 72px 0; }
-      .score-grid, .focus-grid, .education-grid { grid-template-columns: 1fr; }
-      .metric, .metric:nth-child(2) { border-right: 0; border-bottom: 1px solid var(--line); }
-      .metric:last-child { border-bottom: 0; }
-      .impact-row, .role { grid-template-columns: 1fr; gap: 9px; }
-      .impact-row { padding: 24px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shammi Saini – Clinical Innovation &amp; Digital Health Leader</title>
+<meta name="description" content="Shammi Saini: Registered Nurse and computer science engineer leading clinical innovation in Australian aged care. Founder of Compare My Aged Care, CEO Diary and an AI operations system for aged care.">
+<meta property="og:title" content="Shammi Saini – Clinical Innovation &amp; Digital Health Leader">
+<meta property="og:description" content="Registered Nurse and computer science engineer turning frontline clinical problems into working digital solutions.">
+<meta property="og:image" content="assets/img/shammi.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='16' width='64' height='64' fill='%23004165'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <nav class="site-nav" aria-label="Primary navigation">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#top">SHAMMI <span>SAINI</span></a>
-      <div class="nav-links">
-        <a href="#expertise">Expertise</a>
-        <a href="#impact">Impact</a>
-        <a href="#experience">Experience</a>
-        <a href="#leadership">Leadership</a>
-        <a class="nav-cta" href="#contact">Contact</a>
-      </div>
-    </div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><span>SS</span>Shammi Saini</a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#impact">Impact</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a class="btn small" href="#contact">Contact</a>
   </nav>
+  <button class="menu" id="menu" aria-label="Open menu"><i></i><i></i></button>
+</header>
 
-  <main id="top">
-    <header class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Senior Aged Care Operations Leader</p>
-          <h1>Better operations. Stronger teams. Sustainable care.</h1>
-          <p class="hero-copy">I lead complex aged care operations where financial discipline, AN-ACC performance, workforce capability and quality outcomes must work as one.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#impact">View operational impact</a>
-            <a class="button" href="#experience">Explore experience</a>
-          </div>
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">Clinical Innovation · Digital Health · Governance</p>
+        <h1 class="reveal">Turning frontline care problems into <span class="grad">working digital solutions</span>.</h1>
+        <p class="lead reveal">I'm Shammi Saini, a Registered Nurse and computer science engineer with 15 years across hospitals, aged care, home care and disability services, and the founder of three digital health products.</p>
+        <div class="cta reveal">
+          <a class="btn" href="#products">See my products</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
-        <aside class="hero-note" aria-label="Leadership scope">
-          <strong>14+ years</strong>
-          <p>Leading aged care operations, clinical governance and compliance across South Australia, Queensland and New South Wales.</p>
-        </aside>
       </div>
-    </header>
-
-    <div class="scorecard wrap" aria-label="Career highlights">
-      <div class="score-grid">
-        <div class="metric"><strong>$2-3M</strong><span>annual agency cost reduction through a shared casual workforce pool</span></div>
-        <div class="metric"><strong>$2M+</strong><span>purchasing savings through standardised procurement and consumables</span></div>
-        <div class="metric"><strong>$1.5M+</strong><span>annual funding uplift delivered through ACFI income optimisation</span></div>
-        <div class="metric"><strong>17</strong><span>residential aged care homes supported at national operational level</span></div>
+      <div class="hero-photo reveal">
+        <div class="ring"></div>
+        <img src="assets/img/shammi.jpg" alt="Shammi Saini" width="640" height="640">
+        <div class="badge b1"><strong>RN</strong><span>AHPRA registered</span></div>
+        <div class="badge b2"><strong>M.Tech</strong><span>Computer Science</span></div>
       </div>
     </div>
+    <div class="stats">
+      <div class="stat reveal"><strong data-count="15">0</strong><span>years in health care</span></div>
+      <div class="stat reveal"><strong data-count="17">0</strong><span>homes led nationally</span></div>
+      <div class="stat reveal"><strong data-count="1900" data-suffix="+">0</strong><span>beds in portfolio</span></div>
+      <div class="stat reveal"><strong data-count="500" data-prefix="$" data-suffix="k+">0</strong><span>saved a year with in-house systems</span></div>
+      <div class="stat reveal"><strong data-count="3">0</strong><span>digital products founded</span></div>
+    </div>
+  </section>
 
-    <section id="expertise">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Executive focus</p>
-            <h2>Operations built for performance.</h2>
-          </div>
-          <p class="lead">My approach connects the operating model to the care model: disciplined P&L management, accurate funding, stable teams and governance that protects both residents and organisational value.</p>
-        </div>
-        <div class="focus-grid">
-          <article class="focus-card">
-            <div class="number">01 / OPERATIONS</div>
-            <h3>P&L and operational performance</h3>
-            <p>Full accountability for budgets, forecasting, occupancy, labour, procurement and expenditure, with monthly variance reviews and clear corrective actions.</p>
-          </article>
-          <article class="focus-card">
-            <div class="number">02 / FUNDING</div>
-            <h3>AN-ACC revenue optimisation</h3>
-            <p>Aligning resident acuity, care minutes, documentation quality and assessment timing to improve funding capture while maintaining compliance and clinical integrity.</p>
-          </article>
-          <article class="focus-card">
-            <div class="number">03 / WORKFORCE</div>
-            <h3>Team building and capability</h3>
-            <p>Building sustainable staffing structures through roster redesign, internal talent pipelines, succession planning and practical coaching for facility and clinical managers.</p>
-          </article>
-          <article class="focus-card">
-            <div class="number">04 / GROWTH</div>
-            <h3>Occupancy and revenue growth</h3>
-            <p>Strengthening referral pathways, respite conversion, resident experience and additional services to support occupancy targets and long-term financial sustainability.</p>
-          </article>
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow reveal">About</p>
+        <h2 class="reveal">A nurse who builds the tools nurses need.</h2>
+      </div>
+      <div class="reveal">
+        <p>I started at the bedside, in the Emergency, Stroke and Intensive Care units of the Royal Adelaide Hospital, and grew into national leadership of clinical innovation and operations across 17 aged care homes and more than 1,900 beds.</p>
+        <p>Along the way I kept seeing the same problems: data trapped in spreadsheets, staff stretched thin, compliance work done by hand. With a Master of Technology in Computer Science &amp; Engineering, I started building the answers myself: dashboards, automation and full products that save time and money and lead to safer care.</p>
+        <div class="pills">
+          <span>Clinical governance</span><span>Digital health</span><span>Workflow redesign</span><span>Data &amp; dashboards</span><span>Automation</span><span>AN-ACC</span><span>Change &amp; adoption</span><span>Privacy by design</span>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="impact" id="impact">
-      <div class="wrap">
-        <p class="eyebrow">Selected impact</p>
-        <h2>Commercial outcomes with care at the centre.</h2>
-        <div class="impact-list">
-          <article class="impact-row">
-            <div class="impact-value">$2-3M p.a.</div>
-            <div><h3>Workforce optimisation</h3><p>Established a casual staff pool across facilities, reducing dependence on external agencies while improving workforce continuity.</p></div>
-          </article>
-          <article class="impact-row">
-            <div class="impact-value">$1.5M+ p.a.</div>
-            <div><h3>Occupancy growth and revenue protection</h3><p>Built hospital and GP referral pathways and converted respite admissions into permanent placements across homes with occupancy challenges.</p></div>
-          </article>
-          <article class="impact-row">
-            <div class="impact-value">$1M+ p.a.</div>
-            <div><h3>Additional services revenue</h3><p>Designed and implemented a multi-site additional services program that created a sustainable new income stream and enhanced resident lifestyle services.</p></div>
-          </article>
-          <article class="impact-row">
-            <div class="impact-value">$800K+ p.a.</div>
-            <div><h3>Contract and procurement efficiency</h3><p>Centralised pharmacy and allied health arrangements to reduce duplication, strengthen consistency and lower operating costs.</p></div>
-          </article>
-          <article class="impact-row">
-            <div class="impact-value">$500K+ p.a.</div>
-            <div><h3>In-house technology and cost avoidance</h3><p>Built compliance dashboards, star-rating tools and rostering models that replaced costly vendor solutions and retained intellectual property internally.</p></div>
-          </article>
+  <!-- PRODUCTS -->
+  <section class="section alt" id="products">
+    <div class="wrap">
+      <p class="eyebrow center reveal">Products I founded</p>
+      <h2 class="center reveal">Three products. One goal: better aged care.</h2>
+
+      <article class="product reveal" style="--a1:#833AB4; --a2:#E1306C">
+        <div class="media">
+          <video muted loop playsinline preload="metadata" poster="assets/img/cmac-poster.jpg" data-src="assets/video/cmac.mp4"></video>
+          <span class="live">Live</span>
         </div>
+        <div class="info">
+          <span class="tag">Founder</span>
+          <h3>Compare My Aged Care</h3>
+          <p>Australia's first digital platform helping families compare and find the right aged care home. It puts every government-funded home side by side in plain English, using the Government's own Star Ratings.</p>
+          <ul>
+            <li>Search and compare 2,600+ homes by suburb or postcode</li>
+            <li>Residents' experience, staffing, compliance and quality measures</li>
+            <li>Personal Match Report: a shortlist with costs and questions to ask</li>
+            <li>Independent: no referral fees, and family details are never sold</li>
+          </ul>
+          <a class="btn" href="https://comparemyagedcare.com/" target="_blank" rel="noopener">Visit comparemyagedcare.com</a>
+        </div>
+      </article>
+
+      <article class="product flip reveal" style="--a1:#2584F8; --a2:#834FE3">
+        <div class="media">
+          <video muted loop playsinline preload="metadata" poster="assets/img/ceo-poster.jpg" data-src="assets/video/ceo.mp4"></video>
+          <span class="live">Live</span>
+        </div>
+        <div class="info">
+          <span class="tag">Founder</span>
+          <h3>CEO Diary</h3>
+          <p>An executive intelligence and compliance platform for aged care leaders. It tracks performance against every Aged Care Quality Standard in real time and turns it into board-ready reporting.</p>
+          <ul>
+            <li>Live compliance overview for each Quality Standard</li>
+            <li>Executive dashboards and smart, automated reporting</li>
+            <li>Staff management and performance tracking</li>
+            <li>Commission and external visit records in one secure place</li>
+          </ul>
+          <a class="btn" href="https://ceodiary.com.au/" target="_blank" rel="noopener">Visit ceodiary.com.au</a>
+        </div>
+      </article>
+
+      <article class="product reveal" style="--a1:#27BEAA; --a2:#007DBA">
+        <div class="media">
+          <video muted loop playsinline preload="metadata" poster="assets/img/ops-poster.jpg" data-src="assets/video/ops.mp4"></video>
+          <span class="live demo">Demo · sample data</span>
+        </div>
+        <div class="info">
+          <span class="tag">Founder &amp; Developer</span>
+          <h3>Aged Care Operations AI</h3>
+          <p>An AI system that helps aged care organisations run their day-to-day operations, with the numbers that matter at your fingertips.</p>
+          <ul>
+            <li>Live staffing: sick leave trends, unfilled shifts, agency and extra hours</li>
+            <li>Flags residents whose changing needs may warrant an AN-ACC review</li>
+            <li>Waitlist and enquiry tracking to lift occupancy</li>
+            <li>Complaints, SIRS, accreditation and action registers, with encrypted records and two-factor login</li>
+          </ul>
+          <a class="btn" href="mailto:shammisaini19@icloud.com?subject=Aged%20Care%20Operations%20AI%20demo">Request a demo</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="section" id="impact">
+    <div class="wrap">
+      <p class="eyebrow center reveal">Impact</p>
+      <h2 class="center reveal">Innovation measured by results.</h2>
+      <div class="cards">
+        <div class="card reveal"><div class="ic">⚙︎</div><strong>$500k+ a year</strong><p>saved by building in-house compliance dashboards, star-rating tools and rostering models that replaced vendor platforms.</p></div>
+        <div class="card reveal"><div class="ic">⟳</div><strong>7 FTE automated</strong><p>by redesigning the governance and auditing program, redirecting resources to resident care.</p></div>
+        <div class="card reveal"><div class="ic">⌁</div><strong>Thousands of clinical hours</strong><p>saved each year by rolling out electronic care and compliance systems across facilities.</p></div>
+        <div class="card reveal"><div class="ic">♺</div><strong>$2–3M a year</strong><p>cut from agency costs with a shared casual staff pool and team-based rostering.</p></div>
+        <div class="card reveal"><div class="ic">✚</div><strong>New care pathway</strong><p>with the CAP Program and hospital surge-bed contracts, improving access for patients awaiting placement.</p></div>
+        <div class="card reveal"><div class="ic">✓</div><strong>Compliance turnarounds</strong><p>of newly acquired homes, plus a group-wide audit tool that strengthened risk oversight.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="experience">
-      <div class="wrap career-grid">
-        <div class="career-intro">
-          <p class="eyebrow">Experience</p>
-          <h2>From frontline care to enterprise operations.</h2>
-          <p>A career grounded in clinical practice and developed through facility, state and national operational leadership.</p>
-        </div>
-        <div class="timeline">
-          <article class="role">
-            <div class="role-date">Feb-Jun 2026</div>
-            <div><h3>General Manager - Operations</h3><p class="company">Bolton Clarke, Carinya Residential Care</p><p>Held full facility P&L accountability, leading budgets, forecasting, labour and agency controls, AN-ACC alignment, occupancy strategy and financial governance.</p></div>
-          </article>
-          <article class="role">
-            <div class="role-date">2023-2025</div>
-            <div><h3>National Manager - Clinical Innovation & Operational Outcomes</h3><p class="company">Infinite Care</p><p>Led clinical innovation and operational outcomes across 17 homes, with oversight spanning financial performance, sustainable staffing, AN-ACC optimisation, compliance recovery and board-level reporting.</p></div>
-          </article>
-          <article class="role">
-            <div class="role-date">2021-2023</div>
-            <div><h3>State Manager - Operations & Governance</h3><p class="company">Infinite Care</p><p>Oversaw five care homes and 545 beds, coaching managers, stabilising underperforming services, improving workforce models and embedding consistent operational controls.</p></div>
-          </article>
-          <article class="role">
-            <div class="role-date">2020-2021</div>
-            <div><h3>Facility Manager - Operations</h3><p class="company">Infinite Care</p><p>Led a 120-bed home with full P&L, AN-ACC, occupancy, workforce and compliance accountability; roster redesign reduced annual agency spend by more than $300,000.</p></div>
-          </article>
-          <article class="role">
-            <div class="role-date">2018-2020</div>
-            <div><h3>Clinical Care Manager</h3><p class="company">Churches of Christ & Infinite Care</p><p>Opened and operated a new 144-bed home, built high-performing teams, improved occupancy and reduced agency reliance while strengthening clinical performance.</p></div>
-          </article>
-          <article class="role">
-            <div class="role-date">2016-2018</div>
-            <div><h3>ACFI Manager</h3><p class="company">Queen Victoria Care</p><p>Led funding maximisation, documentation accuracy, audits and staff coaching, delivering more than $1.5 million in annual revenue uplift.</p></div>
-          </article>
-          <article class="role">
-            <div class="role-date">2011-2016</div>
-            <div><h3>Nursing & Clinical Leadership</h3><p class="company">Aged Care, Disability and Acute Health Services</p><p>Built the clinical foundation for later operational leadership through nursing, team coordination, risk management and person-centred care.</p></div>
-          </article>
-        </div>
+  <!-- EXPERIENCE -->
+  <section class="section alt" id="experience">
+    <div class="wrap">
+      <p class="eyebrow center reveal">Experience</p>
+      <h2 class="center reveal">From the bedside to national leadership.</h2>
+      <ol class="timeline">
+        <li class="reveal"><time>Oct 2026 – Present</time><h4>Director of Nursing</h4><p class="org">Hall &amp; Prior · NSW/ACT · 90 beds</p><p>Leads nursing, clinical governance and budget. Designed digital tools for incident analysis, SOAP progress notes and rostering.</p></li>
+        <li class="reveal"><time>Jun – Aug 2026</time><h4>Clinical Governance &amp; Operational Lead</h4><p class="org">Kalyra Residential &amp; Help at Home · 3 homes + 800+ clients</p><p>Led readiness for aged care reform, digital transformation and clinical system implementation.</p></li>
+        <li class="reveal"><time>Feb – Jun 2026</time><h4>Facility Manager</h4><p class="org">Karinya Aged Care Home</p><p>Led operations, compliance and financial performance.</p></li>
+        <li class="reveal"><time>2023 – Jan 2026</time><h4>National Manager – Clinical Innovation &amp; Operational Outcomes</h4><p class="org">Infinite Care · 17 homes · 1,900+ beds · NDIS</p><p>Built in-house digital systems, automated the audit program, introduced the CAP Program and reported to the Board.</p></li>
+        <li class="reveal"><time>2017 – 2023</time><h4>State Manager · General Manager · Regional Manager · Clinical Care Manager</h4><p class="org">Infinite Care · up to 545 beds</p><p>Group-wide audit tool, accreditation turnarounds, roster redesign and an electronic clinical system rollout.</p></li>
+        <li class="reveal"><time>2016 – 2017</time><h4>Clinical Care Manager – New Home Commissioning</h4><p class="org">Churches of Christ · QLD · 144 beds</p><p>Opened a new home and set up its clinical systems from day one.</p></li>
+        <li class="reveal"><time>2015 – 2016</time><h4>ACFI Manager (now AN-ACC)</h4><p class="org">Queen Victoria Care · TAS</p><p>Lifted funding by $1.5M+ a year through better assessment and documentation.</p></li>
+        <li class="reveal"><time>2011 – 2015</time><h4>Registered Nurse · Enrolled Nurse</h4><p class="org">Royal Adelaide Hospital · Allity Care · DCSI &amp; Disability SA</p><p>Grade 5 Night Duty Nurse in Charge across Emergency, Stroke and ICU.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="wrap">
+      <p class="eyebrow center reveal">Education</p>
+      <h2 class="center reveal">Clinical and technical depth.</h2>
+      <div class="edu">
+        <div class="reveal"><span class="k">Technology</span><h4>Master of Technology</h4><p>Computer Science &amp; Engineering · India</p></div>
+        <div class="reveal"><span class="k">Technology</span><h4>Bachelor of Technology</h4><p>Computer Science · India</p></div>
+        <div class="reveal"><span class="k">Clinical</span><h4>Postgraduate Certificate</h4><p>Infection Prevention &amp; Control · ACIPC</p></div>
+        <div class="reveal"><span class="k">Clinical</span><h4>Bachelor of Nursing</h4><p>University of South Australia</p></div>
+        <div class="reveal"><span class="k">Business</span><h4>Postgraduate Diploma</h4><p>Business Management · India</p></div>
+        <div class="reveal"><span class="k">Foundations</span><h4>Diplomas</h4><p>Nursing (Adelaide) · Computer Science (India)</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="leadership" id="leadership">
-      <div class="wrap">
-        <p class="eyebrow">Leadership philosophy</p>
-        <h2>Build capability, not dependency.</h2>
-        <p class="lead">Sustainable operational improvement comes from giving leaders the confidence, systems and accountability to make good decisions every day.</p>
-        <div class="principles">
-          <article class="principle"><h3>Coach the leaders</h3><p>Develop facility and clinical managers through clear expectations, direct coaching, structured action plans and real ownership of results.</p></article>
-          <article class="principle"><h3>Grow from within</h3><p>Create succession pathways that move capable clinical leaders into management roles, improving retention and reducing recruitment costs.</p></article>
-          <article class="principle"><h3>Make performance visible</h3><p>Use practical dashboards, recurring P&L reviews and transparent measures so teams can act early on workforce, funding and quality trends.</p></article>
-        </div>
-      </div>
-    </section>
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="orb o1"></div><div class="orb o3"></div>
+    <div class="wrap center">
+      <h2 class="reveal">Let's improve care, together.</h2>
+      <p class="reveal">Open to Head of Clinical Innovation and digital health leadership roles, and to conversations about the products.</p>
+      <a class="btn light reveal" href="mailto:shammisaini19@icloud.com">shammisaini19@icloud.com</a>
+      <p class="loc reveal">Based in Canberra, ACT</p>
+    </div>
+  </section>
+</main>
 
-    <section id="education">
-      <div class="wrap">
-        <p class="eyebrow">Qualifications</p>
-        <h2>Clinical credibility. Commercial thinking. Technical fluency.</h2>
-        <div class="education-grid">
-          <div class="qualification"><strong>Pursuing Master of Artificial Intelligence, leading to a Doctorate</strong><span>Healthcare and commercial focus</span></div>
-          <div class="qualification"><strong>Postgraduate Certificate in Infection Prevention & Control</strong><span>Australian College for Infection Prevention and Control</span></div>
-          <div class="qualification"><strong>Postgraduate Diploma in Business Management</strong><span>Business Institute of Chandigarh</span></div>
-          <div class="qualification"><strong>Bachelor of Nursing</strong><span>University of South Australia</span></div>
-          <div class="qualification"><strong>Diploma of Nursing</strong><span>Equals International, Adelaide</span></div>
-          <div class="qualification"><strong>Bachelor of Computer Science</strong><span>Technical Education Board, India</span></div>
-        </div>
-      </div>
-    </section>
+<footer>© <span id="yr">2026</span> Shammi Saini · The Operations AI demo video uses sample data only.</footer>
 
-    <section class="contact" id="contact">
-      <div class="wrap contact-grid">
-        <div>
-          <p class="eyebrow">Connect</p>
-          <h2>Let’s strengthen operational performance together.</h2>
-          <p>Based in Adelaide, South Australia.</p>
-        </div>
-        <div class="contact-links">
-          <a href="mailto:shammisaini19@icloud.com">shammisaini19@icloud.com</a>
-          <a href="tel:+61422496770">+61 422 496 770</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">&copy; 2026 Shammi Saini. Aged care operations, financial performance and sustainable leadership.</div>
-  </footer>
+<script src="assets/site.js"></script>
 </body>
 </html>
