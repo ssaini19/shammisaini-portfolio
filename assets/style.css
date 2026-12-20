@@ -132,6 +132,7 @@ h1, h2, h3, h4 { line-height: 1.12; letter-spacing: -0.02em; }
 .contact { position: relative; overflow: hidden; color: #fff; padding: 120px 0; background: radial-gradient(1000px 600px at 50% 0%, #0b6a9e, var(--navy-2)); }
 .contact h2 { font-size: clamp(32px, 4vw, 52px); }
 .contact p { color: rgba(255,255,255,.8); font-size: 19px; margin: 18px auto 34px; max-width: 620px; }
+.center-cta { justify-content: center; margin-top: 0; }
 .contact .loc { font-size: 15px; margin-top: 26px; }
 footer { text-align: center; padding: 26px; font-size: 14px; color: var(--muted); }
 
